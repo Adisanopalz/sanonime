@@ -3,385 +3,520 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanonime - Nonton Anime Gratis</title>
+    <title>Sanonime - Premium Anime Platform</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            --bg-color: #050505;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --accent-color: #3b82f6;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: #ffffff;
             font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        h1, h2, h3, .font-poppins {
-            font-family: 'Poppins', sans-serif;
-        }
-
-        /* Glassmorphism utility */
         .glass {
-            background: var(--glass-bg);
+            background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Animations */
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .light-mode {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .dark-mode {
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .glass-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to top, currentColor 0%, transparent 100%);
+        }
+
+        #player-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 10px; }
+
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .fade-in {
-            animation: fadeIn 0.8s ease-out forwards;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0a0a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #222;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #333;
-        }
-
-        /* Neon Glow Button */
-        .btn-glow {
-            position: relative;
-            transition: all 0.3s ease;
-        }
-        .btn-glow:hover {
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
-            transform: scale(1.05);
-        }
-
-        /* Card Hover Effects */
-        .anime-card img {
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .anime-card:hover img {
-            transform: scale(1.1);
-        }
-
-        /* Loading Spinner */
-        .loader {
-            border: 3px solid rgba(255, 255, 255, 0.1);
-            border-top: 3px solid var(--accent-color);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Modal styling */
-        .modal-overlay {
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
-        }
+        .animate-in { animation: fadeIn 0.5s ease forwards; }
     </style>
 </head>
-<body class="min-h-screen">
+<body class="dark-mode dark">
 
-    <!-- Sticky Header -->
-    <header class="sticky top-0 z-50 glass border-b border-white/5 px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/50">
-                <i data-lucide="play" class="fill-white text-white w-4 h-4"></i>
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 glass px-4 md:px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="resetAndHome()">
+            <div class="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30">
+                <i data-lucide="zap" class="fill-white text-white w-6 h-6"></i>
             </div>
-            <h1 class="text-2xl font-bold tracking-tighter text-white">SANONIME</h1>
+            <h1 class="text-xl md:text-2xl font-black tracking-tighter italic">SANO<span class="text-brand-400">NIME</span></h1>
         </div>
 
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
-            <a href="#" class="hover:text-white transition-colors cursor-pointer">Home</a>
-            <a href="#" class="hover:text-white transition-colors cursor-pointer">Trending</a>
-            <a href="#" class="hover:text-white transition-colors cursor-pointer">Movies</a>
-            <a href="#" class="hover:text-white transition-colors cursor-pointer">Schedule</a>
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-bold opacity-80">
+            <button onclick="resetAndHome()" class="hover:text-brand-400 transition-colors">Home</button>
+            <button onclick="setSort('TRENDING_DESC')" class="hover:text-brand-400 transition-colors">Trending</button>
+            <button onclick="setType('MOVIE')" class="hover:text-brand-400 transition-colors">Movies</button>
+            <button onclick="showRandomAnime()" class="flex items-center gap-2 bg-brand-500/10 text-brand-400 px-3 py-1 rounded-full hover:bg-brand-500 hover:text-white transition-all">
+                <i data-lucide="shuffle" class="w-4 h-4"></i> Shuffle
+            </button>
         </nav>
 
-        <div class="relative group">
-            <input 
-                type="text" 
-                id="search-input"
-                placeholder="Cari anime..." 
-                class="bg-white/5 border border-white/10 rounded-full py-2 px-10 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 w-40 md:w-64 transition-all duration-300 focus:w-72"
-            >
-            <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-gray-500 group-focus-within:text-blue-400"></i>
+        <div class="flex items-center gap-2 md:gap-4">
+            <div class="relative hidden md:block">
+                <input type="text" id="search-input" placeholder="Cari anime..." class="bg-slate-800/50 border border-white/10 rounded-xl py-2 px-10 text-sm focus:ring-2 focus:ring-brand-500 outline-none w-48 lg:w-64 transition-all">
+                <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 opacity-50"></i>
+            </div>
+            
+            <button onclick="toggleTheme()" class="p-2.5 glass rounded-xl hover:bg-brand-500/20 transition-colors" title="Ganti Tema">
+                <i data-lucide="sun" id="theme-icon-sun" class="w-5 h-5 hidden"></i>
+                <i data-lucide="moon" id="theme-icon-moon" class="w-5 h-5"></i>
+            </button>
+            
+            <button onclick="toggleFilters()" class="p-2.5 glass rounded-xl hover:bg-brand-500/20 transition-colors">
+                <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+            </button>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative h-[70vh] w-full flex items-center overflow-hidden border-b border-white/5">
-        <div class="absolute inset-0 z-0">
-            <img id="hero-bg" src="https://images4.alphacoders.com/134/1342686.png" alt="Hero Background" class="w-full h-full object-cover opacity-30">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-transparent to-transparent"></div>
-        </div>
+    <main class="min-h-screen">
+        <!-- Hero -->
+        <section id="hero" class="relative h-[70vh] flex items-end px-6 md:px-20 pb-20 overflow-hidden">
+            <img id="hero-img" class="absolute inset-0 w-full h-full object-cover -z-10 transition-opacity duration-1000" src="" alt="">
+            <div class="absolute inset-0 hero-gradient -z-10 opacity-90"></div>
+            
+            <div class="max-w-3xl animate-in opacity-0" id="hero-content">
+                <span id="hero-tag" class="bg-brand-500 text-white px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest mb-4 inline-block">Trending</span>
+                <h2 id="hero-title" class="text-4xl md:text-7xl font-black mb-4 leading-none"></h2>
+                <p id="hero-desc" class="text-sm md:text-lg opacity-80 mb-8 line-clamp-3 max-w-xl leading-relaxed"></p>
+                <div class="flex gap-4">
+                    <button id="hero-play" class="bg-brand-500 hover:bg-brand-600 text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 transition-all scale-100 hover:scale-105">
+                        <i data-lucide="play" class="fill-current w-5 h-5"></i> Tonton Sekarang
+                    </button>
+                    <button class="glass px-8 py-3 rounded-xl font-bold hover:bg-white/10">Detail</button>
+                </div>
+            </div>
+        </section>
 
-        <div class="relative z-10 px-6 md:px-16 max-w-4xl fade-in">
-            <span class="inline-block px-3 py-1 mb-4 text-xs font-bold tracking-widest uppercase bg-blue-600 rounded">FEATURED</span>
-            <h2 id="hero-title" class="text-5xl md:text-7xl font-bold mb-4 leading-tight">Solo Leveling</h2>
-            <p id="hero-desc" class="text-gray-400 text-lg mb-8 line-clamp-3 max-w-2xl">
-                Dunia di mana pemburu harus melawan monster mematikan. Sung Jin-Woo, pemburu terlemah, mendapatkan kekuatan rahasia untuk naik level tanpa batas.
-            </p>
-            <div class="flex gap-4">
-                <button onclick="scrollToGrid()" class="btn-glow px-8 py-3 bg-blue-600 text-white rounded-full font-bold flex items-center gap-2 transition-all">
-                    <i data-lucide="play-circle" class="w-5 h-5"></i>
-                    Watch Now
+        <!-- Filters Section -->
+        <section id="filter-bar" class="hidden px-6 md:px-20 py-8 glass border-y border-white/5 animate-in">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase font-bold opacity-50 tracking-widest">Genre</label>
+                    <select id="filter-genre" onchange="applyFilters()" class="bg-transparent border border-white/10 rounded-lg p-2 text-sm outline-none focus:border-brand-500">
+                        <option value="">Semua Genre</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase font-bold opacity-50 tracking-widest">Tipe</label>
+                    <select id="filter-type" onchange="applyFilters()" class="bg-transparent border border-white/10 rounded-lg p-2 text-sm outline-none focus:border-brand-500">
+                        <option value="">Semua Tipe</option>
+                        <option value="TV">TV Series</option>
+                        <option value="MOVIE">Movie</option>
+                        <option value="OVA">OVA</option>
+                        <option value="SPECIAL">Special</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase font-bold opacity-50 tracking-widest">Tahun</label>
+                    <select id="filter-year" onchange="applyFilters()" class="bg-transparent border border-white/10 rounded-lg p-2 text-sm outline-none focus:border-brand-500">
+                        <option value="">Semua Tahun</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-[10px] uppercase font-bold opacity-50 tracking-widest">Urutan</label>
+                    <select id="filter-sort" onchange="applyFilters()" class="bg-transparent border border-white/10 rounded-lg p-2 text-sm outline-none focus:border-brand-500">
+                        <option value="TRENDING_DESC">Trending</option>
+                        <option value="POPULARITY_DESC">Terpopuler</option>
+                        <option value="SCORE_DESC">Rating Tertinggi</option>
+                        <option value="START_DATE_DESC">Terbaru</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button onclick="resetFilters()" class="w-full py-2 border border-red-500/30 text-red-400 rounded-lg text-sm font-bold hover:bg-red-500/10 transition-colors">
+                        Reset Filter
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Container -->
+        <section class="px-6 md:px-20 py-12">
+            <div id="grid-header" class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-black italic">EKSPLORASI <span class="text-brand-400">ANIME</span></h3>
+                <span id="result-count" class="text-xs opacity-50 font-bold">Memuat...</span>
+            </div>
+
+            <div id="anime-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 md:gap-8">
+                <!-- Skeletons -->
+                <div class="bg-slate-800/20 aspect-[2/3] rounded-2xl animate-pulse"></div>
+                <div class="bg-slate-800/20 aspect-[2/3] rounded-2xl animate-pulse"></div>
+                <div class="bg-slate-800/20 aspect-[2/3] rounded-2xl animate-pulse"></div>
+                <div class="bg-slate-800/20 aspect-[2/3] rounded-2xl animate-pulse"></div>
+                <div class="bg-slate-800/20 aspect-[2/3] rounded-2xl animate-pulse"></div>
+                <div class="bg-slate-800/20 aspect-[2/3] rounded-2xl animate-pulse"></div>
+            </div>
+
+            <div class="mt-16 flex justify-center">
+                <button id="load-more" onclick="nextPage()" class="glass px-10 py-4 rounded-2xl font-bold hover:bg-brand-500 hover:text-white transition-all shadow-xl">
+                    Muat Lebih Banyak
                 </button>
-                <button class="px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-bold backdrop-blur-md border border-white/10 transition-all">
-                    Details
-                </button>
             </div>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="px-6 py-12 md:px-16">
-        <div class="flex items-center justify-between mb-8">
-            <div class="flex items-center gap-3">
-                <div class="h-8 w-1.5 bg-blue-600 rounded-full"></div>
-                <h3 id="section-title" class="text-2xl font-bold">Terpopuler Saat Ini</h3>
-            </div>
-            <div id="loading" class="hidden">
-                <div class="loader"></div>
-            </div>
-        </div>
-
-        <!-- Anime Grid -->
-        <div id="anime-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
-            <!-- Cards will be injected here -->
-        </div>
+        </section>
     </main>
 
-    <!-- Modal Detail -->
-    <div id="modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
-        <div class="absolute inset-0 modal-overlay" onclick="closeModal()"></div>
-        <div class="glass relative z-10 w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-3xl flex flex-col md:flex-row p-6 md:p-0">
-            <button onclick="closeModal()" class="absolute top-4 right-4 z-20 p-2 bg-black/50 rounded-full hover:bg-red-500 transition-colors">
-                <i data-lucide="x" class="w-6 h-6"></i>
-            </button>
-            
-            <div class="md:w-1/3 h-[400px] md:h-auto overflow-hidden rounded-2xl md:rounded-r-none">
-                <img id="modal-img" src="" alt="Poster" class="w-full h-full object-cover">
+    <!-- Player Modal -->
+    <div id="player-modal">
+        <div class="h-full flex flex-col p-4 md:p-10">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-4">
+                    <button onclick="closePlayer()" class="p-3 glass rounded-full hover:bg-white/10">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <h2 id="player-title" class="text-xl font-bold truncate max-w-xs md:max-w-xl"></h2>
+                </div>
+                <button onclick="closePlayer()" class="p-3 glass rounded-full hover:bg-red-500 text-white">
+                    <i data-lucide="x"></i>
+                </button>
             </div>
-
-            <div class="md:w-2/3 p-8 flex flex-col">
-                <div class="flex flex-wrap gap-2 mb-4" id="modal-genres">
-                    <!-- Genres injected here -->
-                </div>
-                <h2 id="modal-title" class="text-3xl md:text-4xl font-bold mb-4">Judul Anime</h2>
-                <div class="flex items-center gap-6 mb-6 text-sm text-gray-400">
-                    <div class="flex items-center gap-1">
-                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
-                        <span id="modal-score" class="text-white font-bold">8.5</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <i data-lucide="calendar" class="w-4 h-4"></i>
-                        <span id="modal-year">2024</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <i data-lucide="film" class="w-4 h-4"></i>
-                        <span id="modal-status">Finished</span>
-                    </div>
-                </div>
-                
-                <h4 class="text-lg font-semibold mb-2 text-blue-400">Sinopsis</h4>
-                <p id="modal-synopsis" class="text-gray-300 leading-relaxed mb-8">
-                    Sinopsis lengkap akan tampil di sini...
-                </p>
-
-                <div id="trailer-container" class="mt-auto rounded-xl overflow-hidden glass border-white/5 aspect-video">
-                    <!-- Trailer Iframe here -->
-                </div>
+            <div class="flex-1 bg-black rounded-3xl overflow-hidden shadow-2xl relative">
+                <iframe id="video-frame" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="border-t border-white/5 py-12 px-16 text-center text-gray-500">
-        <div class="flex justify-center gap-6 mb-6">
-            <i data-lucide="facebook" class="w-5 h-5 hover:text-blue-400 cursor-pointer"></i>
-            <i data-lucide="twitter" class="w-5 h-5 hover:text-blue-400 cursor-pointer"></i>
-            <i data-lucide="instagram" class="w-5 h-5 hover:text-blue-400 cursor-pointer"></i>
-            <i data-lucide="github" class="w-5 h-5 hover:text-blue-400 cursor-pointer"></i>
-        </div>
-        <p class="text-sm">© 2024 Sanonime. Powered by Jikan API v4. Dibuat dengan cinta untuk wibu.</p>
-    </footer>
-
     <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+        // --- CONFIG & STATE ---
+        const ANILIST_URL = 'https://graphql.anilist.co';
+        let currentFilters = {
+            page: 1,
+            perPage: 18,
+            genre: null,
+            type: null,
+            year: null,
+            sort: 'TRENDING_DESC',
+            search: null
+        };
+        let isDarkMode = true;
 
-        const grid = document.getElementById('anime-grid');
-        const searchInput = document.getElementById('search-input');
-        const loading = document.getElementById('loading');
-        const sectionTitle = document.getElementById('section-title');
-        const modal = document.getElementById('modal');
+        // --- THEME ENGINE ---
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            const body = document.body;
+            const sun = document.getElementById('theme-icon-sun');
+            const moon = document.getElementById('theme-icon-moon');
 
-        // Fetch Top Anime on Load
-        async function fetchTopAnime() {
-            showLoading(true);
+            if (isDarkMode) {
+                body.className = 'dark-mode dark';
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            } else {
+                body.className = 'light-mode';
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            }
+        }
+
+        // --- API ENGINE ---
+        async function queryAniList(query, variables) {
             try {
-                const response = await fetch('https://api.jikan.moe/v4/top/anime?limit=12');
-                const data = await response.json();
-                renderCards(data.data);
+                const response = await fetch(ANILIST_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({ query, variables })
+                });
+                const result = await response.json();
+                if (result.errors) {
+                    console.error('AniList API Errors:', result.errors);
+                }
+                return result;
+            } catch (error) {
+                console.error('Fetch error:', error);
+                return { data: null, errors: [error] };
+            }
+        }
+
+        const MAIN_QUERY = `
+        query ($page: Int, $perPage: Int, $genre: String, $type: MediaFormat, $year: Int, $sort: [MediaSort], $search: String) {
+            Page (page: $page, perPage: $perPage) {
+                pageInfo { total hasNextPage }
+                media (type: ANIME, genre: $genre, format: $type, seasonYear: $year, sort: $sort, search: $search) {
+                    id
+                    title { romaji english }
+                    coverImage { extraLarge large color }
+                    bannerImage
+                    description
+                    averageScore
+                    episodes
+                    format
+                    seasonYear
+                    genres
+                }
+            }
+        }`;
+
+        // --- CORE FUNCTIONS ---
+        async function fetchContent(append = false) {
+            const grid = document.getElementById('anime-grid');
+            const countLabel = document.getElementById('result-count');
+            
+            if (!append) {
+                grid.innerHTML = '<div class="col-span-full py-20 flex justify-center"><div class="animate-spin rounded-full h-12 w-12 border-t-2 border-brand-500"></div></div>';
+            }
+
+            try {
+                // AniList requires specific format for some enums
+                const variables = {
+                    page: currentFilters.page,
+                    perPage: currentFilters.perPage,
+                    sort: [currentFilters.sort],
+                    genre: currentFilters.genre || undefined,
+                    type: currentFilters.type || undefined,
+                    year: currentFilters.year ? parseInt(currentFilters.year) : undefined,
+                    search: currentFilters.search || undefined
+                };
+
+                const res = await queryAniList(MAIN_QUERY, variables);
                 
-                // Update Hero with top 1
-                if(data.data[0]) updateHero(data.data[0]);
-            } catch (error) {
-                console.error("Error fetching top anime:", error);
-            } finally {
-                showLoading(false);
+                // Defensive check to prevent "Cannot read properties of null (reading 'Page')"
+                if (!res || !res.data || !res.data.Page) {
+                    throw new Error("Respons API tidak valid atau data kosong.");
+                }
+
+                const data = res.data.Page;
+                
+                if (!append) {
+                    grid.innerHTML = '';
+                    if (data.media && data.media.length > 0) {
+                        updateHero(data.media[0]);
+                    }
+                }
+                
+                if (data.media) {
+                    renderGrid(data.media, append);
+                }
+
+                countLabel.innerText = `Ditemukan ${data.pageInfo.total ? data.pageInfo.total.toLocaleString() : 0} anime`;
+                document.getElementById('load-more').style.display = data.pageInfo.hasNextPage ? 'block' : 'none';
+                
+            } catch (err) {
+                console.error('fetchContent Error:', err);
+                if (!append) {
+                    grid.innerHTML = `<div class="col-span-full text-center py-10">
+                        <p class="text-red-500 mb-4 font-bold">Terjadi kesalahan saat memuat data.</p>
+                        <button onclick="fetchContent()" class="px-4 py-2 glass rounded-lg text-sm">Coba Lagi</button>
+                    </div>`;
+                }
             }
         }
 
-        // Search Functionality
-        async function searchAnime(query) {
-            if (!query.trim()) {
-                fetchTopAnime();
-                sectionTitle.innerText = "Terpopuler Saat Ini";
-                return;
-            }
-
-            showLoading(true);
-            try {
-                const response = await fetch(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&limit=18`);
-                const data = await response.json();
-                sectionTitle.innerText = `Hasil Pencarian: "${query}"`;
-                renderCards(data.data);
-            } catch (error) {
-                console.error("Error searching anime:", error);
-            } finally {
-                showLoading(false);
-            }
-        }
-
-        function renderCards(animes) {
-            grid.innerHTML = '';
-            if (animes.length === 0) {
-                grid.innerHTML = '<div class="col-span-full py-20 text-center text-gray-500">Anime tidak ditemukan.</div>';
-                return;
-            }
-
-            animes.forEach((anime, index) => {
+        function renderGrid(list, append) {
+            const grid = document.getElementById('anime-grid');
+            
+            list.forEach((anime, i) => {
                 const card = document.createElement('div');
-                card.className = `anime-card group relative cursor-pointer fade-in`;
-                card.style.animationDelay = `${index * 0.05}s`;
+                card.className = 'glass-card rounded-2xl overflow-hidden cursor-pointer group animate-in';
+                card.style.animationDelay = `${i * 0.05}s`;
+                
+                const title = anime.title.english || anime.title.romaji || "Tanpa Judul";
+                const rating = anime.averageScore ? (anime.averageScore / 10).toFixed(1) : '?.?';
+                const poster = anime.coverImage ? anime.coverImage.extraLarge : 'https://via.placeholder.com/400x600?text=No+Image';
                 
                 card.innerHTML = `
-                    <div class="relative aspect-[3/4] overflow-hidden rounded-xl glass">
-                        <img src="${anime.images.jpg.large_image_url}" alt="${anime.title}" class="w-full h-full object-cover">
-                        
-                        <!-- Badges -->
-                        <div class="absolute top-2 left-2 flex flex-col gap-1">
-                            <span class="bg-blue-600 text-[10px] font-bold px-2 py-0.5 rounded shadow-lg">EPS ${anime.episodes || '?'}</span>
-                            <span class="bg-black/60 backdrop-blur-md text-[10px] font-bold px-2 py-0.5 rounded border border-white/10 flex items-center gap-1">
-                                <i data-lucide="star" class="w-2.5 h-2.5 text-yellow-400 fill-yellow-400"></i>
-                                ${anime.score || 'N/A'}
-                            </span>
+                    <div class="relative aspect-[2/3] overflow-hidden">
+                        <img src="${poster}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center shadow-xl shadow-brand-500/40">
+                                <i data-lucide="play" class="fill-white text-white w-5 h-5"></i>
+                            </div>
                         </div>
-
-                        <!-- Overlay info -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                            <button class="w-full py-2 bg-blue-600 rounded-lg text-xs font-bold mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform">
-                                LIHAT DETAIL
-                            </button>
+                        <div class="absolute top-3 left-3 flex flex-col gap-1">
+                            <span class="bg-brand-500 text-[9px] font-black px-2 py-0.5 rounded shadow-lg uppercase tracking-tighter">${anime.format || 'TV'}</span>
+                            <span class="bg-black/60 backdrop-blur-md text-[9px] font-bold px-2 py-0.5 rounded border border-white/10 italic">Eps ${anime.episodes || '?'}</span>
+                        </div>
+                        <div class="absolute top-3 right-3 bg-yellow-500 text-black text-[10px] font-black px-2 py-0.5 rounded flex items-center gap-1 shadow-lg">
+                            <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i> ${rating}
                         </div>
                     </div>
-                    <div class="mt-3">
-                        <h4 class="text-sm font-semibold text-gray-200 group-hover:text-blue-400 transition-colors line-clamp-1">${anime.title}</h4>
-                        <p class="text-[11px] text-gray-500 mt-1">${anime.genres.slice(0, 2).map(g => g.name).join(', ')}</p>
+                    <div class="p-4">
+                        <h4 class="font-bold text-sm line-clamp-2 group-hover:text-brand-400 transition-colors leading-tight">${title}</h4>
+                        <div class="flex items-center justify-between mt-2">
+                            <p class="text-[10px] opacity-50 font-medium">${anime.seasonYear || 'N/A'}</p>
+                            <p class="text-[10px] text-brand-400 font-bold uppercase truncate max-w-[60%]">${anime.genres && anime.genres.length > 0 ? anime.genres[0] : ''}</p>
+                        </div>
                     </div>
                 `;
                 
-                card.onclick = () => openModal(anime);
+                card.onclick = () => openPlayer(anime);
                 grid.appendChild(card);
             });
             lucide.createIcons();
         }
 
         function updateHero(anime) {
-            document.getElementById('hero-title').innerText = anime.title;
-            document.getElementById('hero-desc').innerText = anime.synopsis || "Dunia penuh keajaiban dan pertarungan epik menanti.";
-            document.getElementById('hero-bg').src = anime.images.jpg.large_image_url;
+            if (!anime) return;
+            const heroImg = document.getElementById('hero-img');
+            const heroContent = document.getElementById('hero-content');
+            
+            heroImg.style.opacity = '0';
+            setTimeout(() => {
+                heroImg.src = anime.bannerImage || (anime.coverImage ? anime.coverImage.extraLarge : '');
+                heroImg.style.opacity = '1';
+            }, 300);
+
+            document.getElementById('hero-title').innerText = anime.title.english || anime.title.romaji;
+            document.getElementById('hero-desc').innerHTML = anime.description || "Tidak ada deskripsi tersedia.";
+            document.getElementById('hero-tag').innerText = (anime.genres && anime.genres.length > 0) ? anime.genres[0] : 'Anime';
+            document.getElementById('hero-play').onclick = () => openPlayer(anime);
+            
+            heroContent.classList.remove('opacity-0');
         }
 
-        function openModal(anime) {
-            document.getElementById('modal-title').innerText = anime.title;
-            document.getElementById('modal-img').src = anime.images.jpg.large_image_url;
-            document.getElementById('modal-score').innerText = anime.score || 'N/A';
-            document.getElementById('modal-year').innerText = anime.year || (anime.aired?.from ? new Date(anime.aired.from).getFullYear() : 'Unknown');
-            document.getElementById('modal-status').innerText = anime.status;
-            document.getElementById('modal-synopsis').innerText = anime.synopsis || "Tidak ada sinopsis tersedia.";
+        // --- INTERACTIVE FEATURES ---
+        function toggleFilters() {
+            const bar = document.getElementById('filter-bar');
+            bar.classList.toggle('hidden');
+            lucide.createIcons();
+        }
+
+        function applyFilters() {
+            currentFilters.genre = document.getElementById('filter-genre').value || null;
+            currentFilters.type = document.getElementById('filter-type').value || null;
+            currentFilters.year = document.getElementById('filter-year').value || null;
+            currentFilters.sort = document.getElementById('filter-sort').value;
+            currentFilters.page = 1;
+            fetchContent();
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-genre').value = "";
+            document.getElementById('filter-type').value = "";
+            document.getElementById('filter-year').value = "";
+            document.getElementById('filter-sort').value = "TRENDING_DESC";
+            document.getElementById('search-input').value = "";
+            currentFilters = { page: 1, perPage: 18, genre: null, type: null, year: null, sort: 'TRENDING_DESC', search: null };
+            fetchContent();
+        }
+
+        function setSort(s) { currentFilters.sort = s; currentFilters.page = 1; fetchContent(); }
+        function setType(t) { currentFilters.type = t; currentFilters.page = 1; fetchContent(); }
+        function resetAndHome() { resetFilters(); }
+
+        async function showRandomAnime() {
+            const randomPage = Math.floor(Math.random() * 50) + 1;
+            currentFilters.page = randomPage;
+            currentFilters.search = null;
+            fetchContent();
+        }
+
+        function nextPage() {
+            currentFilters.page++;
+            fetchContent(true);
+        }
+
+        // --- PLAYER ENGINE ---
+        function openPlayer(anime) {
+            const modal = document.getElementById('player-modal');
+            const frame = document.getElementById('video-frame');
+            const title = document.getElementById('player-title');
             
-            // Genres
-            const genreTag = document.getElementById('modal-genres');
-            genreTag.innerHTML = '';
-            anime.genres.forEach(g => {
-                const span = document.createElement('span');
-                span.className = "px-3 py-1 bg-blue-600/20 border border-blue-500/30 text-blue-400 text-[10px] rounded-full uppercase font-bold tracking-wider";
-                span.innerText = g.name;
-                genreTag.appendChild(span);
-            });
-
-            // Trailer
-            const trailerContainer = document.getElementById('trailer-container');
-            if (anime.trailer?.embed_url) {
-                trailerContainer.innerHTML = `<iframe src="${anime.trailer.embed_url}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>`;
-                trailerContainer.classList.remove('hidden');
-            } else {
-                trailerContainer.innerHTML = '<div class="flex items-center justify-center h-full text-gray-500 italic">Trailer tidak tersedia</div>';
-            }
-
-            modal.classList.remove('hidden');
+            title.innerText = anime.title.english || anime.title.romaji;
+            // Standardizing embed provider based on AniList ID
+            frame.src = `https://vidsrc.me/embed/anime?anilist=${anime.id}`;
+            
+            modal.style.display = 'block';
             document.body.style.overflow = 'hidden';
             lucide.createIcons();
         }
 
-        function closeModal() {
-            modal.classList.add('hidden');
+        function closePlayer() {
+            const modal = document.getElementById('player-modal');
+            const frame = document.getElementById('video-frame');
+            frame.src = "";
+            modal.style.display = 'none';
             document.body.style.overflow = 'auto';
-            document.getElementById('trailer-container').innerHTML = ''; // Stop video
         }
 
-        function showLoading(show) {
-            loading.classList.toggle('hidden', !show);
+        // --- INITIALIZATION ---
+        async function initData() {
+            try {
+                // Fetch Genres for dropdown
+                const genreRes = await queryAniList(`query { GenreCollection }`);
+                if (genreRes && genreRes.data && genreRes.data.GenreCollection) {
+                    const genres = genreRes.data.GenreCollection;
+                    const genreSelect = document.getElementById('filter-genre');
+                    genres.forEach(g => {
+                        const opt = new Option(g, g);
+                        genreSelect.add(opt);
+                    });
+                }
+
+                // Populate Years
+                const yearSelect = document.getElementById('filter-year');
+                const currentYear = new Date().getFullYear();
+                for (let y = currentYear; y >= 1990; y--) {
+                    yearSelect.add(new Option(y, y));
+                }
+
+                fetchContent();
+                lucide.createIcons();
+            } catch (err) {
+                console.error("Init Error:", err);
+            }
         }
 
-        function scrollToGrid() {
-            grid.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Input search listener with debounce
-        let timer;
-        searchInput.addEventListener('keydown', (e) => {
+        // Search listener
+        document.getElementById('search-input').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
-                searchAnime(e.target.value);
+                currentFilters.search = e.target.value;
+                currentFilters.page = 1;
+                fetchContent();
             }
         });
 
-        // Init page
-        window.onload = () => {
-            fetchTopAnime();
-        };
+        window.onload = initData;
     </script>
 </body>
 </html>
