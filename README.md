@@ -1,38 +1,69 @@
-# sanonime
-demo app nonton anime secara gratis
+# 🎬 Sanonime - Premium Anime Cataloging App
 
-Aplikasi ini akan menggunakan:
+![Sanonime Preview](https://github.com/user-attachments/assets/62784a4c-65f8-4736-9aab-f320fa8c75e4)
 
-Jikan API (Unofficial MyAnimeList API) untuk mengambil data anime terbaru, rating, dan poster secara real-time.
+**Sanonime** adalah platform eksplorasi anime modern yang menggabungkan estetika *Glassmorphism* dengan fungsionalitas data real-time. Dibangun sebagai bagian dari tantangan "1 Day 1 Project", aplikasi ini menawarkan pengalaman browsing anime yang "mahal" (premium), responsif, dan interaktif.
 
-Tailwind CSS untuk dasar styling yang cepat dan responsif.
+---
 
-Glassmorphism Design dengan efek blur dan transparansi premium.
+## 🚀 Key Features
 
-Lucide Icons untuk ikon-ikon minimalis.
+### 💎 Design & UI/UX
+- **Glassmorphism Concept:** Antarmuka dengan efek blur transparan yang sleek dan border tipis yang elegan.
+- **Ultra Responsive:** Layout grid cerdas yang beradaptasi dari 2 kolom (Mobile) hingga 6 kolom (Desktop).
+- **Theme Switcher:** Transisi halus antara **Dark Mode** (Deep Space) dan **Light Mode** (Cloudy White).
+- **Premium Animations:** Efek hover zoom pada poster dan fade-in entry untuk setiap elemen card.
 
-Simulasi Player: Mengingat kebijakan hak cipta, saya menyediakan placeholder pemutar video premium yang siap dihubungkan ke penyedia embed (seperti Vidsrc atau Consumet).
+### ⚙️ Core Functionality
+- **Real-time Data:** Terintegrasi dengan **Jikan API (v4)** untuk menyajikan ribuan judul anime, rating, dan sinopsis terbaru langsung dari database MyAnimeList.
+- **Advanced Global Search:** Cari anime apa pun secara instan melalui kolom pencarian interaktif.
+- **Dynamic Filtering:** Filter konten berdasarkan:
+  - **Genre:** Diambil secara dinamis.
+  - **Tahun:** Rentang rilis 1990 hingga 2026.
+  - **Tipe:** TV Series, Movie, OVA, atau Special.
+  - **Sort:** Urutkan berdasarkan Popularitas, Rating, Trending, atau Rilis terbaru.
+- **Smart Navigation:** Menu Home, Trending, dan Movies yang berfungsi memfilter konten secara instan.
+- **Shuffle Mode:** Dapatkan rekomendasi anime acak dari database untuk eksplorasi judul baru.
 
-Search Bar Aktif: Kamu bisa mencari anime apapun melalui kolom pencarian.
+### 📺 Streaming Experience
+- **Simulated Video Player:** Placeholder player premium yang siap diintegrasikan dengan penyedia embed seperti Vidsrc atau Consumet.
+- **Modal View:** Klik pada card untuk melihat detail lengkap, sinopsis, dan trailer tanpa meninggalkan halaman utama.
 
-Responsive Layout: Grid akan menyesuaikan jumlah kolom secara otomatis dari 2 (Mobile) hingga 6 (Desktop Besar).
+---
 
-Navigasi Aktif: Tombol "Home", "Trending", dan "Movies" sekarang berfungsi penuh untuk memfilter konten secara instan.
+## 🛠️ Built With
 
-Theme Switcher (Dark/Light): Ditambahkan tombol matahari/bulan di pojok kanan atas untuk mengganti tema secara halus dengan transisi CSS.
+- **HTML5 & Vanilla JavaScript:** Logika aplikasi yang ringan dan cepat.
+- **Tailwind CSS:** Framework CSS untuk styling responsif dan utility-first.
+- **Jikan API:** Sebagai penyedia sumber data anime (RESTful API).
+- **Lucide Icons:** Untuk set ikon minimalis dan modern.
 
-Shuffle/Random: Fitur "Shuffle" di navigasi akan mengambil halaman acak dari database untuk memberikan rekomendasi anime yang tidak terduga.
+---
 
-Filter Lanjutan:
+## 📂 Project Structure
 
-Genre: Mengambil daftar genre langsung dari server AniList secara dinamis.
+Aplikasi ini dirancang sebagai **Single File Web App** untuk portabilitas maksimal tanpa mengorbankan fungsionalitas:
+- `index.html`: Berisi struktur DOM, styling Tailwind custom, dan logika JavaScript (fetching & state management).
 
-Year: Bisa memfilter anime dari tahun 1990 hingga sekarang.
+---
 
-Type: Pilih antara TV Series, Movie, OVA, atau Special.
+## 🛠️ How to Use
 
-Sort: Urutkan berdasarkan Popularitas, Rating (Score), Trending, atau Tanggal Rilis.
+1. Clone repository ini.
+2. Buka file `index.html` di browser favorit kamu (Chrome/Edge/Firefox).
+3. Gunakan fitur **Search** atau **Filter** untuk mulai menjelajahi ribuan anime.
+4. Klik tombol **Shuffle** jika kamu bingung mau nonton apa hari ini!
 
-Pencarian Interaktif: Tekan 'Enter' pada kolom pencarian untuk mencari anime secara global.
+---
 
-Load More: Menambahkan tombol "Muat Lebih Banyak" di bagian bawah grid untuk navigasi halaman (pagination) yang lancar.
+## 👤 Author
+
+**Adisa Nawfal Zia-Ul Alam (sanopalz)**
+*S1 Informatika Student - Based in Semarang, Indonesia.*
+
+"Bikin project tiap hari, biar makin jago setiap hari." 🚀
+
+---
+
+*Disclaimer: Project ini dibuat untuk tujuan edukasi dan portofolio. Semua data anime disediakan oleh MyAnimeList melalui Jikan API.*
+[![Sanop Project](https://img.shields.io/badge/Part_of-Sanop_Project-blue?style=for-the-badge)](https://sanopproject.carrd.co/)
